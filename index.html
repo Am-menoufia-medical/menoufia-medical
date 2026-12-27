@@ -10,7 +10,9 @@
 <meta property="og:title" content="دليل المنوفية الطبي">
 <meta property="og:description" content="دكاترة ومستشفيات ومعامل وصيدليات ومراكز أشعة في كل مراكز المنوفية — بحث وفلترة واتصال وواتساب وخرائط.">
 <meta property="og:url" content="https://am-menoufia-medical.github.io/menoufia-medical/">
-<meta property="og:image" content="https://am-menoufia-medical.github.io/menoufia-medical/icon.svg">
+<meta property="og:image" content="https://am-menoufia-medical.github.io/menoufia-medical/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0e7c7b">
 <meta name="twitter:card" content="summary">
@@ -91,7 +93,7 @@ header{position:relative}
 <p>📲 أي تحديث جديد في الدليل بينزل على الموقع ده على طول، فاحفظ الرابط عندك وارجع له وقت ما تحتاج دكتور.</p>
 <button type="button" id="infoClose">فهمت، اقفل</button>
 </div></div>
-<div class="modal" id="fixModal"><div class="modalbox"><h2>✏️ صحّح معلومة</h2><p id="fixName" style="font-weight:700"></p><p>اكتب التصحيح (رقم جديد، عنوان، مواعيد، أو رابط خرائط جوجل). التصحيح مش هيظهر للناس التانية، وهيتراجع من مصادر خارجية قبل ما المعلومة تتعدل في الدليل.</p><textarea id="fixText" placeholder="اكتب التصحيح هنا…" style="width:100%;padding:11px;border:1px solid #c8d8d8;border-radius:10px;font-size:15px;font-family:inherit;min-height:80px"></textarea><button type="button" id="sendFixBtn">إرسال التصحيح</button><button type="button" id="fixClose" style="background:#fff;color:#14505c;border:1px solid #cfe0e4">إلغاء</button></div></div>
+<div class="modal" id="fixModal"><form class="modalbox" id="fixForm"><h2>✏️ صحّح معلومة</h2><p id="fixName" style="font-weight:700"></p><p>اكتب التصحيح (رقم جديد، عنوان، مواعيد، أو رابط خرائط جوجل). التصحيح مش هيظهر للناس التانية، وهيتراجع من مصادر خارجية قبل ما المعلومة تتعدل في الدليل.</p><textarea id="fixText" placeholder="اكتب التصحيح هنا…" style="width:100%;padding:11px;border:1px solid #c8d8d8;border-radius:10px;font-size:15px;font-family:inherit;min-height:80px"></textarea><button type="submit" id="sendFixBtn">إرسال التصحيح</button><p id="fixMsg" style="display:none;color:#8c2b2b;font-weight:700"></p><button type="button" id="fixClose" style="background:#fff;color:#14505c;border:1px solid #cfe0e4">إلغاء</button></div></div>
 <div class="warn">⚠️ اتصل للتأكد قبل الذهاب، الناشر غير مسؤول عن أي عنوان أو رقم غير محدث.</div>
 <div class="sharebar"><button type="button" id="shareBtn">📤 شارك الدليل</button><a id="shareWa" target="_blank" rel="noopener">واتساب</a><button type="button" id="copyBtn">نسخ الرابط</button></div>
 <div class="addwrap">
@@ -274,12 +276,12 @@ addEventListener('scroll',()=>{topBtn.style.display=scrollY>600?'block':'none'})
 $('favFilter').onclick=()=>{favOnly=!favOnly;$('favFilter').textContent=favOnly?'❤️ المفضلة (شغال)':'❤️ المفضلة';render()};
 $('clearFilters').onclick=()=>{$('q').value='';$('spec').value='';$('city').value='';$('gender').value='';favOnly=false;$('favFilter').textContent='❤️ المفضلة';render()};
 $('complaintBtn').onclick=()=>{const p=$('complaintPanel');p.style.display=p.style.display==='block'?'none':'block'};
-$('complaintPanel').addEventListener('submit',e=>{e.preventDefault();const t=$('complaintText').value.trim();if(!t){alert('اكتب المشكلة الأول');return}sendToPage('شكوى/مشكلة في دليل المنوفية الطبي\n'+t)});
+$('complaintPanel').addEventListener('submit',e=>{e.preventDefault();const t=$('complaintText').value.trim();if(!t){let m=$('complaintMsg');if(!m){m=document.createElement('p');m.id='complaintMsg';m.style.cssText='color:#8c2b2b;font-weight:700';$('complaintPanel').appendChild(m)}m.textContent='اكتب المشكلة الأول';return}sendToPage('شكوى/مشكلة في دليل المنوفية الطبي\n'+t)});
 $('fixClose').onclick=()=>$('fixModal').classList.remove('open');
 $('fixModal').addEventListener('click',e=>{if(e.target.id==='fixModal')e.target.classList.remove('open')});
-$('sendFixBtn').onclick=()=>{const txt=$('fixText').value.trim();if(!txt){alert('اكتب التصحيح الأول');return}$('fixModal').classList.remove('open');sendToPage('تصحيح معلومة في الدليل الطبي\nالاسم: '+$('fixName').textContent+'\nالتصحيح: '+txt)};
+$('fixForm').addEventListener('submit',e=>{e.preventDefault();const txt=$('fixText').value.trim();if(!txt){const m=$('fixMsg');m.style.display='block';m.textContent='اكتب التصحيح الأول';return}$('fixModal').classList.remove('open');sendToPage('تصحيح معلومة في الدليل الطبي\nالاسم: '+$('fixName').textContent+'\nالتصحيح: '+txt)});
 [['addType','النوع'],['addName','الاسم'],['addSpec','التخصص'],['addCity','المدينة'],['addAddr','العنوان'],['addPhone','رقم التليفون / واتساب'],['addHours','مواعيد العمل'],['addFb','رابط صفحة الفيسبوك'],['addMaps','رابط خرائط جوجل'],['complaintText','المشكلة أو الشكوى']].forEach(([id,t])=>{const el=$(id);if(el){const l=document.createElement('label');l.htmlFor=id;l.textContent=t;l.style.cssText='display:block;font-size:13px;font-weight:700;margin:8px 0 2px;color:#14505c';el.parentNode.insertBefore(l,el)}});
-$('addName').required=true;$('complaintText').required=true;
+$('addName').required=true;$('addSpec').required=true;$('addCity').required=true;$('complaintText').required=true;
 $('specList').innerHTML=[...new Set(DATA.doctors.map(d=>d.spec).filter(Boolean))].sort().map(s=>'<option value="'+esc(s)+'">').join('');
 $('infoBtn').onclick=()=>$('infoModal').classList.add('open');
 $('infoClose').onclick=()=>$('infoModal').classList.remove('open');
@@ -289,7 +291,7 @@ $('photoBtn').onclick=()=>$('photoInput').click();
 $('galleryBtn').onclick=()=>$('galleryInput').click();
 $('galleryInput').onchange=e=>{$('photoInput').files=e.target.files;$('photoInput').dispatchEvent(new Event('change'))};
 $('photoInput').onchange=e=>{photoFile=e.target.files[0]||null;if(!photoFile)return;const p=$('photoPrev');p.src=URL.createObjectURL(photoFile);p.style.display='block';$('sendPhotoBtn').style.display='block';const m=$('addMsg');m.className='ok';m.textContent='الصورة جاهزة. دوس إرسال واختار ماسنجر وابعتها لصفحة الدليل — الصورة مش هتظهر للناس، إحنا بس اللي هنشوفها.'};
-$('sendPhotoBtn').onclick=async()=>{if(!photoFile)return;const data={title:'صورة روشتة/يافطة للدليل الطبي',text:'صورة لإضافة دكتور للدليل الطبي، ابعتها لصفحة الدليل على ماسنجر',files:[photoFile]};if(navigator.canShare&&navigator.canShare(data)){try{await navigator.share(data);return}catch(e){if(e.name==='AbortError')return}}alert('هيفتح ماسنجر صفحة الدليل، أرفق الصورة هناك وابعتها.');window.open(PAGE_MSG,'_blank')};
+$('sendPhotoBtn').onclick=async()=>{if(!photoFile)return;const data={title:'صورة روشتة/يافطة للدليل الطبي',text:'صورة لإضافة دكتور للدليل الطبي، ابعتها لصفحة الدليل على ماسنجر',files:[photoFile]};if(navigator.canShare&&navigator.canShare(data)){try{await navigator.share(data);return}catch(e){if(e.name==='AbortError')return}}sendToPage('صورة روشتة/يافطة لإضافة دكتور للدليل الطبي — هرفق الصورة هنا في المحادثة.')};
 fillFilters();render();
 </script>
 </body>
