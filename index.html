@@ -52,11 +52,34 @@ footer{text-align:center;padding:20px 16px 36px;font-size:13px;color:#5b737a;lin
 .empty{text-align:center;padding:32px;color:#5b737a}
 .sharebar{display:flex;gap:8px;justify-content:center;padding:10px 12px 0;flex-wrap:wrap}
 .sharebar button,.sharebar a{background:#fff;border:1px solid #cfe0e4;color:#14505c;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;text-decoration:none;font-family:inherit}
+#infoBtn{position:absolute;top:14px;inset-inline-end:14px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer}
+header{position:relative}
+.modal{display:none;position:fixed;inset:0;background:rgba(10,30,36,.55);z-index:50;padding:16px;overflow:auto}
+.modal.open{display:block}
+.modalbox{background:#fff;max-width:640px;margin:24px auto;border-radius:16px;padding:20px;font-size:15px;line-height:1.9;color:#23424b}
+.modalbox h2{margin:0 0 10px;font-size:19px;color:#14505c}
+.modalbox button{width:100%;padding:12px;background:#0b7a75;color:#fff;border:0;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-top:12px}
+#photoBtn{width:100%;padding:13px;margin-top:8px;background:#fff;color:#0b7a75;border:2px dashed #0b7a75;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
+#photoPrev{max-width:100%;border-radius:12px;margin-top:10px;display:none}
+#sendPhotoBtn{width:100%;padding:12px;margin-top:8px;background:#0b7a75;color:#fff;border:0;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;display:none}
 #topBtn{position:fixed;bottom:16px;inset-inline-start:16px;background:#14505c;color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);display:none}
 </style>
 </head>
 <body>
-<header><h1>🏥 دليل المنوفية الطبي الشامل</h1><p>شبين الكوم • السادات • الباجور • منوف • قويسنا • أشمون • تلا • الشهداء • بركة السبع • سرس الليان</p></header>
+<header><button id="infoBtn" type="button" aria-label="إزاي الدليل بيشتغل؟">ⓘ</button><h1>🏥 دليل المنوفية الطبي الشامل</h1><p>شبين الكوم • السادات • الباجور • منوف • قويسنا • أشمون • تلا • الشهداء • بركة السبع • سرس الليان</p></header>
+<div class="modal" id="infoModal"><div class="modalbox">
+<h2>ⓘ إزاي الدليل ده بيشتغل؟</h2>
+<p>• <b>تبحث:</b> اكتب اسم الدكتور أو التخصص أو المدينة أو رقم التليفون في خانة البحث، أو فلتر بالتبويبات والتخصص والمدينة ودكتورة ست أو دكتور راجل.<br>
+• <b>تتواصل:</b> عند كل دكتور ومنشأة أزرار اتصال وواتساب وخرائط جوجل وفيسبوك لو متاحة.<br>
+• <b>تضيف دكتور أو منشأة:</b> دوس زر «➕ ضيف دكتور»، املا الخانات وابعتها، أو اكتب البيانات في تعليقات منشور الدليل على فيسبوك. الإضافة بتتراجع ونتأكد منها قبل ما تظهر.<br>
+• <b>تصوّر روشتة أو يافطة:</b> دوس زر «📷 صوّر روشتة أو يافطة دكتور» وصوّرها بالكاميرا أو اختار صورة من موبايلك وابعتها. الصورة مش بتظهر للناس، إحنا بس اللي هنشوفها، وهناخد منها اسم الدكتور وعنوانه وأرقامه ونضيفها للدليل بعد المراجعة. غطّي اسم المريض وأي بيانات شخصية في الروشتة قبل ما تصورها.<br>
+• <b>تصحح معلومة:</b> عند كل دكتور ومنشأة زر «صحّح معلومة»، اكتب التصحيح وابعه. التصحيح مش بيظهر للناس التانية، وبيتراجع من مصادر خارجية قبل ما المعلومة تتعدل.<br>
+• <b>تصوّر روشتة أو يافطة:</b> من زر «📷 صوّر روشتة أو يافطة دكتور» في خانة الإضافة، الصورة مش بتظهر للناس وإحنا بس اللي هنشوفها ونضيف منها المعلومات بعد المراجعة. غطّي اسم المريض قبل التصوير.<br>
+• <b>تقيّم:</b> دوس النجوم عند الدكتور أو المنشأة، وتقييمك بيتحفظ في متصفحك. ولو قيّمت بالغلط، دوس على نفس عدد النجوم تاني عشان تلغي تقييمك.<br>
+• <b>تشارك:</b> أزرار المشاركة فوق تبعت رابط الدليل واتساب أو تنسخه.</p>
+<p>📲 أي تحديث جديد في الدليل بينزل على الموقع ده على طول، فاحفظ الرابط عندك وارجع له وقت ما تحتاج دكتور.</p>
+<button type="button" id="infoClose">فهمت، اقفل</button>
+</div></div>
 <div class="warn">⚠️ اتصل للتأكد قبل الذهاب، الناشر غير مسؤول عن أي عنوان أو رقم غير محدث.</div>
 <div class="sharebar"><button type="button" id="shareBtn">📤 شارك الدليل</button><a id="shareWa" target="_blank" rel="noopener">واتساب</a><button type="button" id="copyBtn">نسخ الرابط</button></div>
 <div class="addwrap">
@@ -76,6 +99,10 @@ footer{text-align:center;padding:20px 16px 36px;font-size:13px;color:#5b737a;lin
 <input id="addFb" placeholder="رابط صفحة الفيسبوك (لو موجودة)">
 <input id="addMaps" placeholder="رابط المكان على خرائط جوجل (لو تعرفه، اختياري)" inputmode="url">
 <button id="sendAddBtn" type="button">إرسال الإضافة للمراجعة</button>
+<button id="photoBtn" type="button">📷 صوّر روشتة أو يافطة دكتور وابعتها</button>
+<input id="photoInput" type="file" accept="image/*" capture="environment" style="display:none">
+<img id="photoPrev" alt="معاينة الصورة">
+<button id="sendPhotoBtn" type="button">إرسال الصورة للمراجعة (مش هتظهر للناس)</button>
 <div id="addMsg"></div>
 </div>
 </div>
@@ -92,6 +119,7 @@ footer{text-align:center;padding:20px 16px 36px;font-size:13px;color:#5b737a;lin
 <h2>إزاي تضيف أو تصحح معلومة؟</h2>
 <p>• <b>تضيف دكتور أو منشأة:</b> دوس زر «➕ ضيف دكتور» اللي فوق، املا الخانات وابعتها، أو اكتب البيانات في تعليقات منشور الدليل على فيسبوك.<br>
 • <b>تصحح معلومة:</b> عند كل دكتور ومنشأة فيه زر «صحّح معلومة»، اكتب التصحيح وابعه. التصحيح مش بيظهر للناس التانية، وبيتراجع من مصادر خارجية قبل ما المعلومة تتعدل.<br>
+• <b>تصوّر روشتة أو يافطة:</b> من زر «📷 صوّر روشتة أو يافطة دكتور» في خانة الإضافة، الصورة مش بتظهر للناس وإحنا بس اللي هنشوفها ونضيف منها المعلومات بعد المراجعة. غطّي اسم المريض قبل التصوير.<br>
 • <b>تقيّم:</b> دوس النجوم عند الدكتور أو المنشأة، وتقييمك بيتحفظ في متصفحك. ولو قيّمت بالغلط، دوس على نفس عدد النجوم تاني عشان تلغي تقييمك.</p>
 <p>📲 أي تحديث جديد في الدليل بينزل على الموقع ده على طول، فاحفظ الرابط عندك وارجع له وقت ما تحتاج دكتور.</p>
 </section>
@@ -213,6 +241,13 @@ $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(SITE);$('
 const topBtn=document.createElement('button');topBtn.id='topBtn';topBtn.type='button';topBtn.textContent='⬆';topBtn.setAttribute('aria-label','ارجع لفوق');document.body.appendChild(topBtn);
 topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 addEventListener('scroll',()=>{topBtn.style.display=scrollY>600?'block':'none'});
+$('infoBtn').onclick=()=>$('infoModal').classList.add('open');
+$('infoClose').onclick=()=>$('infoModal').classList.remove('open');
+$('infoModal').addEventListener('click',e=>{if(e.target.id==='infoModal')e.target.classList.remove('open')});
+let photoFile=null;
+$('photoBtn').onclick=()=>$('photoInput').click();
+$('photoInput').onchange=e=>{photoFile=e.target.files[0]||null;if(!photoFile)return;const p=$('photoPrev');p.src=URL.createObjectURL(photoFile);p.style.display='block';$('sendPhotoBtn').style.display='block';const m=$('addMsg');m.className='ok';m.textContent='الصورة جاهزة. دوس إرسال، واختار الإيميل وابعتها على '+EMAIL+' — الصورة مش هتظهر للناس، إحنا بس اللي هنشوفها.'};
+$('sendPhotoBtn').onclick=async()=>{if(!photoFile)return;const data={title:'صورة روشتة/يافطة للدليل الطبي',text:'صورة لإضافة دكتور للدليل الطبي. ابعتها على إيميل '+EMAIL,files:[photoFile]};if(navigator.canShare&&navigator.canShare(data)){try{await navigator.share(data);return}catch(e){if(e.name==='AbortError')return}}window.location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('صورة روشتة/يافطة للدليل الطبي')+'&body='+encodeURIComponent('أرفق الصورة هنا من موبايلك قبل الإرسال، واكتب اسم الدكتور والمدينة لو تعرفهم.');alert('هيفتح الإيميل، أرفق الصورة من موبايلك قبل ما تدوس إرسال.')};
 fillFilters();render();
 </script>
 </body>
