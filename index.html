@@ -22,7 +22,7 @@
 header{background:linear-gradient(135deg,#0e7c7b,#0a5e5d);color:#fff;padding:20px 16px;text-align:center}
 header h1{margin:0;font-size:20px}header p{margin:6px 0 0;font-size:13px;opacity:.92;line-height:1.7}
 .warn{background:#fff3cd;border:1px solid #e6c65c;color:#6b5300;margin:12px;padding:12px;border-radius:12px;font-size:14px;line-height:1.7;text-align:center;font-weight:600}
-.addwrap{margin:10px 12px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:720px;margin-inline:auto;padding:0 4px}
+.addwrap{position:relative;z-index:6;margin:10px 12px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:720px;margin-inline:auto;padding:0 4px}
 #addToggle{background:#0e7c7b;color:#fff;border:0;padding:13px 26px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(14,124,123,.35)}
 #addPanel{display:none;max-width:720px;margin:12px auto 4px;padding:16px;background:#fff;border-radius:14px;border:1px solid #d7e3e6;text-align:right}
 #addPanel.open{display:block}
@@ -97,7 +97,7 @@ header{position:relative}
 <div class="warn">⚠️ اتصل للتأكد قبل الذهاب، الناشر غير مسؤول عن أي عنوان أو رقم غير محدث.</div>
 <div class="sharebar"><button type="button" id="shareBtn">📤 شارك الدليل</button><a id="shareWa" target="_blank" rel="noopener">واتساب</a><button type="button" id="copyBtn">نسخ الرابط</button></div>
 <div class="addwrap"><button id="infoBtn" type="button">ⓘ شرح الموقع</button><button id="addToggle" type="button">ضيف دكتور</button></div>
-<form id="addPanel">
+<form id="addPanel" style="display:none">
 <h2>ضيف دكتور أو منشأة للدليل</h2>
 <p>تعرف دكتور أو مستشفى أو معمل أو صيدلية أو مركز أشعة أو مركز متخصص مش موجود في الدليل؟ املا الخانات دي وابعتها، وهنراجعها ونتأكد منها قبل ما تظهر في الدليل. ولو أسهل لك، اكتب البيانات في تعليقات منشور الدليل على فيسبوك وهنضيفها.</p>
 <select id="addType">
@@ -247,7 +247,7 @@ $('list').addEventListener('click',e=>{
   if(fix){$('fixName').textContent=fix.dataset.fix;$('fixText').value='';$('fixModal').classList.add('open');return}
 });
 $('addToggle').onclick=()=>{
-  const p=$('addPanel'),open=p.classList.toggle('open');
+  const p=$('addPanel'),open=p.style.display!=='block';p.style.display=open?'block':'none';p.classList.toggle('open',open);
   $('addToggle').textContent=open?'✖️ اقفل خانة الإضافة':'ضيف دكتور';
 };
 function findDuplicate(name,phone){
