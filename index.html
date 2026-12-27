@@ -52,31 +52,32 @@ footer{text-align:center;padding:20px 16px 36px;font-size:13px;color:#5b737a;lin
 .empty{text-align:center;padding:32px;color:#5b737a}
 .sharebar{display:flex;gap:8px;justify-content:center;padding:10px 12px 0;flex-wrap:wrap}
 .sharebar button,.sharebar a{background:#fff;border:1px solid #cfe0e4;color:#14505c;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;text-decoration:none;font-family:inherit}
-#infoBtn{position:absolute;top:14px;inset-inline-end:14px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer}
+#infoBtn{position:absolute;top:14px;inset-inline-end:14px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 header{position:relative}
 .modal{display:none;position:fixed;inset:0;background:rgba(10,30,36,.55);z-index:50;padding:16px;overflow:auto}
 .modal.open{display:block}
 .modalbox{background:#fff;max-width:640px;margin:24px auto;border-radius:16px;padding:20px;font-size:15px;line-height:1.9;color:#23424b}
 .modalbox h2{margin:0 0 10px;font-size:19px;color:#14505c}
 .modalbox button{width:100%;padding:12px;background:#0b7a75;color:#fff;border:0;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-top:12px}
-#photoBtn{width:100%;padding:13px;margin-top:8px;background:#fff;color:#0b7a75;border:2px dashed #0b7a75;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
+#photoBtn,#galleryBtn{width:100%;padding:13px;margin-top:8px;background:#fff;color:#0b7a75;border:2px dashed #0b7a75;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
 #photoPrev{max-width:100%;border-radius:12px;margin-top:10px;display:none}
 #sendPhotoBtn{width:100%;padding:12px;margin-top:8px;background:#0b7a75;color:#fff;border:0;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;display:none}
 #topBtn{position:fixed;bottom:16px;inset-inline-start:16px;background:#14505c;color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);display:none}
 </style>
 </head>
 <body>
-<header><button id="infoBtn" type="button" aria-label="إزاي الدليل بيشتغل؟">ⓘ</button><h1>🏥 دليل المنوفية الطبي الشامل</h1><p>شبين الكوم • السادات • الباجور • منوف • قويسنا • أشمون • تلا • الشهداء • بركة السبع • سرس الليان</p></header>
+<header><button id="infoBtn" type="button">ⓘ شرح الموقع</button><h1>🏥 دليل المنوفية الطبي الشامل</h1><p>شبين الكوم • السادات • الباجور • منوف • قويسنا • أشمون • تلا • الشهداء • بركة السبع • سرس الليان</p></header>
 <div class="modal" id="infoModal"><div class="modalbox">
 <h2>ⓘ إزاي الدليل ده بيشتغل؟</h2>
 <p>• <b>تبحث:</b> اكتب اسم الدكتور أو التخصص أو المدينة أو رقم التليفون في خانة البحث، أو فلتر بالتبويبات والتخصص والمدينة ودكتورة ست أو دكتور راجل.<br>
 • <b>تتواصل:</b> عند كل دكتور ومنشأة أزرار اتصال وواتساب وخرائط جوجل وفيسبوك لو متاحة.<br>
 • <b>تضيف دكتور أو منشأة:</b> دوس زر «➕ ضيف دكتور»، املا الخانات وابعتها، أو اكتب البيانات في تعليقات منشور الدليل على فيسبوك. الإضافة بتتراجع ونتأكد منها قبل ما تظهر.<br>
-• <b>تصوّر روشتة أو يافطة:</b> دوس زر «📷 صوّر روشتة أو يافطة دكتور» وصوّرها بالكاميرا أو اختار صورة من موبايلك وابعتها. الصورة مش بتظهر للناس، إحنا بس اللي هنشوفها، وهناخد منها اسم الدكتور وعنوانه وأرقامه ونضيفها للدليل بعد المراجعة. غطّي اسم المريض وأي بيانات شخصية في الروشتة قبل ما تصورها.<br>
+• <b>تصوّر روشتة أو يافطة:</b> دوس «📷 صوّر روشتة أو يافطة» للتصوير بالكاميرا، أو «🖼️ اختار صورة من التليفون» لو الصورة عندك أصلًا، وابعتها. الصورة مش بتظهر للناس، إحنا بس اللي هنشوفها، وهناخد منها اسم الدكتور وعنوانه وأرقامه ونضيفها للدليل بعد المراجعة. غطّي اسم المريض وأي بيانات شخصية في الروشتة قبل ما تصورها.<br>
 • <b>تصحح معلومة:</b> عند كل دكتور ومنشأة زر «صحّح معلومة»، اكتب التصحيح وابعه. التصحيح مش بيظهر للناس التانية، وبيتراجع من مصادر خارجية قبل ما المعلومة تتعدل.<br>
 • <b>تصوّر روشتة أو يافطة:</b> من زر «📷 صوّر روشتة أو يافطة دكتور» في خانة الإضافة، الصورة مش بتظهر للناس وإحنا بس اللي هنشوفها ونضيف منها المعلومات بعد المراجعة. غطّي اسم المريض قبل التصوير.<br>
 • <b>تقيّم:</b> دوس النجوم عند الدكتور أو المنشأة، وتقييمك بيتحفظ في متصفحك. ولو قيّمت بالغلط، دوس على نفس عدد النجوم تاني عشان تلغي تقييمك.<br>
-• <b>تشارك:</b> أزرار المشاركة فوق تبعت رابط الدليل واتساب أو تنسخه.</p>
+• <b>تشارك:</b> أزرار المشاركة فوق تبعت رابط الدليل واتساب أو تنسخه، وعند كل دكتور زر «ابعت واتساب» و«انسخ البيانات».<br>
+• <b>المفضلة:</b> دوس 🤍 عند أي دكتور عشان تحفظه، وزر «❤️ المفضلة» فوق القائمة يعرض المحفوظين بس.</p>
 <p>📲 أي تحديث جديد في الدليل بينزل على الموقع ده على طول، فاحفظ الرابط عندك وارجع له وقت ما تحتاج دكتور.</p>
 <button type="button" id="infoClose">فهمت، اقفل</button>
 </div></div>
@@ -99,8 +100,9 @@ header{position:relative}
 <input id="addFb" placeholder="رابط صفحة الفيسبوك (لو موجودة)">
 <input id="addMaps" placeholder="رابط المكان على خرائط جوجل (لو تعرفه، اختياري)" inputmode="url">
 <button id="sendAddBtn" type="button">إرسال الإضافة للمراجعة</button>
-<button id="photoBtn" type="button">📷 صوّر روشتة أو يافطة دكتور وابعتها</button>
+<div style="display:flex;gap:8px"><button id="photoBtn" type="button" style="flex:1">📷 صوّر روشتة أو يافطة</button><button id="galleryBtn" type="button" style="flex:1">🖼️ اختار صورة من التليفون</button></div>
 <input id="photoInput" type="file" accept="image/*" capture="environment" style="display:none">
+<input id="galleryInput" type="file" accept="image/*" style="display:none">
 <img id="photoPrev" alt="معاينة الصورة">
 <button id="sendPhotoBtn" type="button">إرسال الصورة للمراجعة (مش هتظهر للناس)</button>
 <div id="addMsg"></div>
@@ -113,7 +115,7 @@ header{position:relative}
 <option value="">دكتور ودكتورة</option><option value="دكتورة">دكتورة ست</option><option value="دكتور">دكتور راجل</option>
 </select></div>
 </div>
-<div class="count" id="count"></div>
+<div class="count"><span id="count"></span> <button type="button" id="favFilter" style="background:#fff;border:1px solid #cfe0e4;border-radius:999px;padding:4px 12px;cursor:pointer;font-family:inherit">❤️ المفضلة</button> <button type="button" id="clearFilters" style="background:#fff;border:1px solid #cfe0e4;border-radius:999px;padding:4px 12px;cursor:pointer;font-family:inherit">مسح الفلاتر</button></div>
 <main id="list"></main>
 <section class="howto">
 <h2>إزاي تضيف أو تصحح معلومة؟</h2>
@@ -135,6 +137,9 @@ function norm(s){return String(s||'').replace(/[ً-ٰٟ]/g,'').replace(/[إأآ�
 function digits(s){return String(s||'').replace(/\D/g,'')}
 function phones(p){return (String(p||'').match(/0\d{9,10}|1\d{4}|\b1\d{2}\b/g)||[])}
 function keyOf(it){return norm(it.name)+'|'+digits(it.phone)}
+function isFav(it){try{return !!localStorage.getItem('fav:'+keyOf(it))}catch(e){return false}}
+function shareText(it){return [it.name,it.spec||it.section,it.city,it.address,it.phone].filter(Boolean).join(' — ')+'\nمن دليل المنوفية الطبي: https://am-menoufia-medical.github.io/menoufia-medical/'}
+let favOnly=false;
 function rating(it){try{return +(localStorage.getItem('rate:'+keyOf(it))||0)}catch(e){return 0}}
 function stars(it){
   const r=rating(it);let h='<div class="rate"><span class="rlabel">قيّم:</span>';
@@ -160,7 +165,7 @@ function card(it,isDoc){
   if(it.phone)meta+=`📞 ${esc(it.phone)}<br>`;
   if(isDoc&&it.verified)meta+=`✔️ ${esc(it.verified)}<br>`;
   if(it.notes)meta+=`📝 ${esc(it.notes)}`;
-  return `<div class="card"><h3>${esc(it.name)}</h3>${badges.map(b=>`<span class="badge">${esc(b)}</span>`).join('')}<div class="meta">${meta}</div>${actions(it)}${stars(it)}<button type="button" class="fixbtn" data-fix="${esc(it.name)}">✏️ صحّح معلومة</button><div class="fixpanel"><p>اكتب التصحيح (رقم جديد، عنوان، مواعيد…). التصحيح مش هيظهر للناس التانية، وهيتراجع من مصادر خارجية قبل ما المعلومة تتعدل في الدليل.</p><textarea placeholder="اكتب التصحيح هنا… (رقم، عنوان، مواعيد، أو رابط خرائط جوجل)"></textarea><button type="button" data-sendfix="${esc(it.name)}">إرسال التصحيح</button></div></div>`;
+  return `<div class="card"><h3>${esc(it.name)}</h3>${badges.map(b=>`<span class="badge">${esc(b)}</span>`).join('')}<div class="meta">${meta}</div>${actions(it)}<div class="actions"><button type="button" class="fixbtn" data-fav="${esc(keyOf(it))}">${isFav(it)?'❤️ في المفضلة':'🤍 ضيف للمفضلة'}</button><button type="button" class="fixbtn" data-copy="${esc(it.name)}">📋 انسخ البيانات</button><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareText(it))}">ابعت واتساب</a></div>${stars(it)}<button type="button" class="fixbtn" data-fix="${esc(it.name)}">✏️ صحّح معلومة</button><div class="fixpanel"><p>اكتب التصحيح (رقم جديد، عنوان، مواعيد…). التصحيح مش هيظهر للناس التانية، وهيتراجع من مصادر خارجية قبل ما المعلومة تتعدل في الدليل.</p><textarea placeholder="اكتب التصحيح هنا… (رقم، عنوان، مواعيد، أو رابط خرائط جوجل)"></textarea><button type="button" data-sendfix="${esc(it.name)}">إرسال التصحيح</button></div></div>`;
 }
 function items(){
   if(tab==='مستشفيات')return DATA.facilities.filter(f=>f.section==='مستشفيات').map(f=>[f,false]);
@@ -183,6 +188,7 @@ function fillFilters(){
 function render(){
   const q=$('q').value.trim(),nq=norm(q),sp=$('spec').value,ci=$('city').value,ge=$('gender').value;
   let out=items().filter(([i,isDoc])=>{
+    if(favOnly&&!isFav(i))return false;
     if(sp&&(isDoc?i.spec:i.section)!==sp)return false;
     if(ci&&i.city!==ci)return false;
     if(isDoc&&ge&&i.gender!==ge)return false;
@@ -205,6 +211,10 @@ $('tabs').onclick=e=>{if(!e.target.dataset.t)return;tab=e.target.dataset.t;
 $('list').addEventListener('click',e=>{
   const star=e.target.closest('.star');
   if(star){try{const cur=localStorage.getItem('rate:'+star.dataset.key);if(cur===star.dataset.rate){localStorage.removeItem('rate:'+star.dataset.key)}else{localStorage.setItem('rate:'+star.dataset.key,star.dataset.rate)}}catch(err){}render();return}
+  const fav=e.target.closest('[data-fav]');
+  if(fav){try{const k='fav:'+fav.dataset.fav;localStorage.getItem(k)?localStorage.removeItem(k):localStorage.setItem(k,'1')}catch(err){}render();return}
+  const cp=e.target.closest('[data-copy]');
+  if(cp){const it=DATA.doctors.concat(DATA.facilities).find(x=>x.name===cp.dataset.copy);if(it){navigator.clipboard&&navigator.clipboard.writeText(shareText(it));cp.textContent='✅ اتنسخت'}return}
   const fix=e.target.closest('[data-fix]');
   if(fix){fix.nextElementSibling.classList.toggle('open');return}
   const send=e.target.closest('[data-sendfix]');
@@ -241,11 +251,15 @@ $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(SITE);$('
 const topBtn=document.createElement('button');topBtn.id='topBtn';topBtn.type='button';topBtn.textContent='⬆';topBtn.setAttribute('aria-label','ارجع لفوق');document.body.appendChild(topBtn);
 topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 addEventListener('scroll',()=>{topBtn.style.display=scrollY>600?'block':'none'});
+$('favFilter').onclick=()=>{favOnly=!favOnly;$('favFilter').textContent=favOnly?'❤️ المفضلة (شغال)':'❤️ المفضلة';render()};
+$('clearFilters').onclick=()=>{$('q').value='';$('spec').value='';$('city').value='';$('gender').value='';favOnly=false;$('favFilter').textContent='❤️ المفضلة';render()};
 $('infoBtn').onclick=()=>$('infoModal').classList.add('open');
 $('infoClose').onclick=()=>$('infoModal').classList.remove('open');
 $('infoModal').addEventListener('click',e=>{if(e.target.id==='infoModal')e.target.classList.remove('open')});
 let photoFile=null;
 $('photoBtn').onclick=()=>$('photoInput').click();
+$('galleryBtn').onclick=()=>$('galleryInput').click();
+$('galleryInput').onchange=e=>{$('photoInput').files=e.target.files;$('photoInput').dispatchEvent(new Event('change'))};
 $('photoInput').onchange=e=>{photoFile=e.target.files[0]||null;if(!photoFile)return;const p=$('photoPrev');p.src=URL.createObjectURL(photoFile);p.style.display='block';$('sendPhotoBtn').style.display='block';const m=$('addMsg');m.className='ok';m.textContent='الصورة جاهزة. دوس إرسال، واختار الإيميل وابعتها على '+EMAIL+' — الصورة مش هتظهر للناس، إحنا بس اللي هنشوفها.'};
 $('sendPhotoBtn').onclick=async()=>{if(!photoFile)return;const data={title:'صورة روشتة/يافطة للدليل الطبي',text:'صورة لإضافة دكتور للدليل الطبي. ابعتها على إيميل '+EMAIL,files:[photoFile]};if(navigator.canShare&&navigator.canShare(data)){try{await navigator.share(data);return}catch(e){if(e.name==='AbortError')return}}window.location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('صورة روشتة/يافطة للدليل الطبي')+'&body='+encodeURIComponent('أرفق الصورة هنا من موبايلك قبل الإرسال، واكتب اسم الدكتور والمدينة لو تعرفهم.');alert('هيفتح الإيميل، أرفق الصورة من موبايلك قبل ما تدوس إرسال.')};
 fillFilters();render();
