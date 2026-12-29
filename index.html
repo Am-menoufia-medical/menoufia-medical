@@ -78,7 +78,7 @@ header{position:relative}
 </style>
 </head>
 <body>
-<header><h1>🏥 دليل المنوفية الطبي</h1><p>شبين الكوم • السادات • الباجور • منوف • قويسنا • أشمون • تلا • الشهداء • بركة السبع • سرس الليان</p></header>
+<header><h1><img src="icon-192.png" alt="" style="width:44px;height:44px;border-radius:10px;vertical-align:middle"> دليل المنوفية الطبي</h1><p>شبين الكوم • السادات • الباجور • منوف • قويسنا • أشمون • تلا • الشهداء • بركة السبع • سرس الليان</p></header>
 <div class="modal" id="infoModal"><div class="modalbox">
 <h2>ⓘ إزاي الدليل ده بيشتغل؟</h2>
 <p>• <b>تبحث:</b> اكتب اسم الدكتور أو التخصص أو المدينة أو رقم التليفون في خانة البحث، أو فلتر بالتبويبات والتخصص والمدينة ودكتورة ست أو دكتور راجل.<br>
@@ -266,8 +266,8 @@ $('addPanel').addEventListener('submit',e=>{e.preventDefault();
   sendToPage(body);
 });
 const SITE='https://am-menoufia-medical.github.io/menoufia-medical/';
-$('shareWa').href='https://wa.me/?text='+encodeURIComponent('🏥 دليل المنوفية الطبي الشامل — دكاترة ومستشفيات ومعامل وصيدليات ومراكز أشعة في كل مراكز المنوفية، بحث وفلترة واتصال وواتساب وخرائط: '+SITE);
-$('shareBtn').onclick=async()=>{const d={title:'دليل المنوفية الطبي الشامل',text:'🏥 دليل المنوفية الطبي الشامل',url:SITE};if(navigator.share){try{await navigator.share(d)}catch(e){}}else{try{await navigator.clipboard.writeText(SITE);$('shareBtn').textContent='✅ اتنسخ الرابط'}catch(e){prompt('انسخ الرابط:',SITE)}}};
+$('shareWa').href='https://wa.me/?text='+encodeURIComponent('دليل المنوفية الطبي الشامل — دكاترة ومستشفيات ومعامل وصيدليات ومراكز أشعة في كل مراكز المنوفية، بحث وفلترة واتصال وواتساب وخرائط: '+SITE);
+$('shareBtn').onclick=async()=>{const d={title:'دليل المنوفية الطبي الشامل',text:'دليل المنوفية الطبي الشامل',url:SITE};if(navigator.share){try{await navigator.share(d)}catch(e){}}else{try{await navigator.clipboard.writeText(SITE);$('shareBtn').textContent='✅ اتنسخ الرابط'}catch(e){prompt('انسخ الرابط:',SITE)}}};
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(SITE);$('copyBtn').textContent='✅ اتنسخ'}catch(e){prompt('انسخ الرابط:',SITE)}};
 const topBtn=document.createElement('button');topBtn.id='topBtn';topBtn.type='button';topBtn.textContent='⬆';topBtn.setAttribute('aria-label','ارجع لفوق');document.body.appendChild(topBtn);
 topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
@@ -288,7 +288,8 @@ $('infoModal').addEventListener('click',e=>{if(e.target.id==='infoModal')e.targe
 let photoFiles=[];
 $('photoBtn').onclick=()=>$('photoInput').click();
 $('galleryBtn').onclick=()=>$('galleryInput').click();
-function showPhotos(files){photoFiles=[...files];if(!photoFiles.length)return;const p=$('photoPrev');p.innerHTML='';photoFiles.forEach(f=>{const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='معاينة صورة';p.appendChild(im)});p.style.display='flex';$('sendPhotoBtn').style.display='block';const m=$('addMsg');m.className='ok';m.textContent=photoFiles.length===1?'الصورة جاهزة. دوس إرسال واختار ماسنجر وابعتها لصفحة الدليل — الصورة مش هتظهر للناس، إحنا بس اللي هنشوفها.':photoFiles.length+' صور جاهزة. دوس إرسال واختار ماسنجر وابعتها كلها مرة واحدة لصفحة الدليل — الصور مش هتظهر للناس، إحنا بس اللي هنشوفها.'}
+function renderPhotos(){const p=$('photoPrev');p.innerHTML='';photoFiles.forEach((f,i)=>{const w=document.createElement('div');w.style.cssText='position:relative;width:calc(33.33% - 6px)';const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='معاينة صورة';im.style.cssText='width:100%;border-radius:12px;object-fit:cover;aspect-ratio:1;display:block';const b=document.createElement('button');b.type='button';b.textContent='✖';b.title='امسح الصورة دي';b.style.cssText='position:absolute;top:4px;inset-inline-start:4px;width:30px;height:30px;border:none;border-radius:50%;background:#dc2626;color:#fff;font-size:16px;font-weight:700;cursor:pointer';b.onclick=()=>{photoFiles.splice(i,1);renderPhotos()};w.appendChild(im);w.appendChild(b);p.appendChild(w)});p.style.display=photoFiles.length?'flex':'none';$('sendPhotoBtn').style.display=photoFiles.length?'block':'none';const m=$('addMsg');if(photoFiles.length){m.className='ok';m.textContent=photoFiles.length===1?'الصورة جاهزة، ولو اخترتها غلط دوس ✖ عليها عشان تمسحها. دوس إرسال واختار ماسنجر وابعتها لصفحة الدليل — الصورة مش هتظهر للناس، إحنا بس اللي هنشوفها.':photoFiles.length+' صور جاهزة، ولو في صورة غلط دوس ✖ عليها عشان تمسحها منهم. دوس إرسال واختار ماسنجر وابعتها كلها مرة واحدة لصفحة الدليل — الصور مش هتظهر للناس، إحنا بس اللي هنشوفها.'}else{m.textContent=''}}
+function showPhotos(files){photoFiles=[...photoFiles,...files];renderPhotos()}
 $('galleryInput').onchange=e=>showPhotos(e.target.files);
 $('photoInput').onchange=e=>showPhotos(e.target.files);
 $('sendPhotoBtn').onclick=async()=>{if(!photoFiles.length)return;const data={title:'صور روشتات/يافطات للدليل الطبي',text:'صور لإضافة دكاترة للدليل الطبي، ابعتها لصفحة الدليل على ماسنجر',files:photoFiles};if(navigator.canShare&&navigator.canShare(data)){try{await navigator.share(data);return}catch(e){if(e.name==='AbortError')return}}sendToPage('صور روشتات/يافطات لإضافة دكاترة للدليل الطبي — هرفق الصور هنا في المحادثة.')};
