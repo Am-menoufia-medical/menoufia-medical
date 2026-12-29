@@ -294,5 +294,5 @@ $('photoInput').onchange=e=>showPhotos(e.target.files);
 $('sendPhotoBtn').onclick=async()=>{if(!photoFiles.length)return;const data={title:'صور روشتات/يافطات للدليل الطبي',text:'صور لإضافة دكاترة للدليل الطبي، ابعتها لصفحة الدليل على ماسنجر',files:photoFiles};if(navigator.canShare&&navigator.canShare(data)){try{await navigator.share(data);return}catch(e){if(e.name==='AbortError')return}}sendToPage('صور روشتات/يافطات لإضافة دكاترة للدليل الطبي — هرفق الصور هنا في المحادثة.')};
 fillFilters();render();
 </script>
-</body>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script></body>
 </html>
