@@ -72,7 +72,7 @@ header{position:relative}
 .modalbox h2{margin:0 0 10px;font-size:19px;color:#14505c}
 .modalbox button{width:100%;padding:12px;background:#0b7a75;color:#fff;border:0;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-top:12px}
 #photoBtn,#galleryBtn{width:100%;padding:13px;margin-top:8px;background:#fff;color:#0b7a75;border:2px dashed #0b7a75;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
-#photoPrev{max-width:100%;border-radius:12px;margin-top:10px;display:none}
+#photoPrev img{width:calc(33.33% - 6px);border-radius:12px;object-fit:cover;aspect-ratio:1}
 #sendPhotoBtn{width:100%;padding:12px;margin-top:8px;background:#0b7a75;color:#fff;border:0;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;display:none}
 #topBtn{position:fixed;bottom:16px;inset-inline-start:16px;background:#14505c;color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);display:none}
 </style>
@@ -84,7 +84,7 @@ header{position:relative}
 <p>• <b>تبحث:</b> اكتب اسم الدكتور أو التخصص أو المدينة أو رقم التليفون في خانة البحث، أو فلتر بالتبويبات والتخصص والمدينة ودكتورة ست أو دكتور راجل.<br>
 • <b>تتواصل:</b> عند كل دكتور ومنشأة أزرار اتصال وواتساب وخرائط جوجل وفيسبوك لو متاحة.<br>
 • <b>تضيف دكتور أو منشأة:</b> دوس زر «ضيف دكتور»، املا الخانات وابعتها، أو اكتب البيانات في تعليقات منشور الدليل على فيسبوك. الإضافة بتتراجع ونتأكد منها قبل ما تظهر.<br>
-• <b>تصوّر روشتة أو يافطة:</b> دوس «📷 صوّر روشتة أو يافطة» للتصوير بالكاميرا، أو «🖼️ اختار صورة من التليفون» لو الصورة عندك أصلًا، وابعتها. الصورة مش بتظهر للناس، إحنا بس اللي هنشوفها، وهناخد منها اسم الدكتور وعنوانه وأرقامه ونضيفها للدليل بعد المراجعة. غطّي اسم المريض وأي بيانات شخصية في الروشتة قبل ما تصورها.<br>
+• <b>تصوّر روشتة أو يافطة:</b> دوس «📷 صوّر روشتة أو يافطة» للتصوير بالكاميرا، أو «🖼️ اختار صور من التليفون» لو الصور عندك أصلًا، وممكن تختار أكتر من صورة مرة واحدة وتبعتها كلها. الصورة مش بتظهر للناس، إحنا بس اللي هنشوفها، وهناخد منها اسم الدكتور وعنوانه وأرقامه ونضيفها للدليل بعد المراجعة. غطّي اسم المريض وأي بيانات شخصية في الروشتة قبل ما تصورها.<br>
 • <b>تصحح معلومة:</b> عند كل دكتور ومنشأة زر «صحّح معلومة»، اكتب التصحيح وابعه. التصحيح مش بيظهر للناس التانية، وبيتراجع من مصادر خارجية قبل ما المعلومة تتعدل.<br>
 • <b>تقيّم:</b> دوس النجوم عند الدكتور أو المنشأة، وتقييمك بيتحفظ في متصفحك. ولو قيّمت بالغلط، دوس على نفس عدد النجوم تاني عشان تلغي تقييمك.<br>
 • <b>تشارك:</b> أزرار المشاركة فوق تبعت رابط الدليل واتساب أو تنسخه، وعند كل دكتور زر «ابعت واتساب» و«انسخ البيانات».<br>
@@ -112,11 +112,11 @@ header{position:relative}
 <input id="addFb" type="url" placeholder="رابط صفحة الفيسبوك (لو موجودة)">
 <input id="addMaps" type="url" placeholder="رابط المكان على خرائط جوجل (لو تعرفه، اختياري)" inputmode="url">
 <button id="sendAddBtn" type="submit">إرسال الإضافة للمراجعة</button>
-<div style="display:flex;gap:8px"><button id="photoBtn" type="button" style="flex:1">📷 صوّر روشتة أو يافطة</button><button id="galleryBtn" type="button" style="flex:1">🖼️ اختار صورة من التليفون</button></div>
+<div style="display:flex;gap:8px"><button id="photoBtn" type="button" style="flex:1">📷 صوّر روشتة أو يافطة</button><button id="galleryBtn" type="button" style="flex:1">🖼️ اختار صور من التليفون (ممكن أكتر من صورة)</button></div>
 <input id="photoInput" type="file" accept="image/*" capture="environment" style="display:none">
-<input id="galleryInput" type="file" accept="image/*" style="display:none">
-<img id="photoPrev" alt="معاينة الصورة">
-<button id="sendPhotoBtn" type="button">إرسال الصورة للمراجعة (مش هتظهر للناس)</button>
+<input id="galleryInput" type="file" accept="image/*" multiple style="display:none">
+<div id="photoPrev" style="display:none;gap:8px;flex-wrap:wrap;margin-top:10px"></div>
+<button id="sendPhotoBtn" type="button">إرسال الصور للمراجعة (مش هتظهر للناس)</button>
 <div id="addMsg"></div>
 </form>
 </div>
@@ -133,7 +133,7 @@ header{position:relative}
 <h2>إزاي تضيف أو تصحح معلومة؟</h2>
 <p>• <b>تضيف دكتور أو منشأة:</b> دوس زر «ضيف دكتور» اللي فوق، املا الخانات وابعتها، أو اكتب البيانات في تعليقات منشور الدليل على فيسبوك.<br>
 • <b>تصحح معلومة:</b> عند كل دكتور ومنشأة فيه زر «صحّح معلومة»، اكتب التصحيح وابعه. التصحيح مش بيظهر للناس التانية، وبيتراجع من مصادر خارجية قبل ما المعلومة تتعدل.<br>
-• <b>تصوّر روشتة أو يافطة:</b> من زر «📷 صوّر روشتة أو يافطة» أو «🖼️ اختار صورة من التليفون» في خانة الإضافة، الصورة مش بتظهر للناس وإحنا بس اللي هنشوفها ونضيف منها المعلومات بعد المراجعة. غطّي اسم المريض قبل التصوير.<br>
+• <b>تصوّر روشتة أو يافطة:</b> من زر «📷 صوّر روشتة أو يافطة» أو «🖼️ اختار صور من التليفون» في خانة الإضافة (ممكن أكتر من صورة مرة واحدة)، الصور مش بتظهر للناس وإحنا بس اللي هنشوفها ونضيف منها المعلومات بعد المراجعة. غطّي اسم المريض قبل التصوير.<br>
 • <b>تقيّم:</b> دوس النجوم عند الدكتور أو المنشأة، وتقييمك بيتحفظ في متصفحك. ولو قيّمت بالغلط، دوس على نفس عدد النجوم تاني عشان تلغي تقييمك.</p>
 <p>📲 أي تحديث جديد في الدليل بينزل على الموقع ده على طول، فاحفظ الرابط عندك وارجع له وقت ما تحتاج دكتور.</p>
 </section>
@@ -285,12 +285,13 @@ $('specList').innerHTML=[...new Set(DATA.doctors.map(d=>d.spec).filter(Boolean))
 $('infoBtn').onclick=()=>$('infoModal').classList.add('open');
 $('infoClose').onclick=()=>$('infoModal').classList.remove('open');
 $('infoModal').addEventListener('click',e=>{if(e.target.id==='infoModal')e.target.classList.remove('open')});
-let photoFile=null;
+let photoFiles=[];
 $('photoBtn').onclick=()=>$('photoInput').click();
 $('galleryBtn').onclick=()=>$('galleryInput').click();
-$('galleryInput').onchange=e=>{$('photoInput').files=e.target.files;$('photoInput').dispatchEvent(new Event('change'))};
-$('photoInput').onchange=e=>{photoFile=e.target.files[0]||null;if(!photoFile)return;const p=$('photoPrev');p.src=URL.createObjectURL(photoFile);p.style.display='block';$('sendPhotoBtn').style.display='block';const m=$('addMsg');m.className='ok';m.textContent='الصورة جاهزة. دوس إرسال واختار ماسنجر وابعتها لصفحة الدليل — الصورة مش هتظهر للناس، إحنا بس اللي هنشوفها.'};
-$('sendPhotoBtn').onclick=async()=>{if(!photoFile)return;const data={title:'صورة روشتة/يافطة للدليل الطبي',text:'صورة لإضافة دكتور للدليل الطبي، ابعتها لصفحة الدليل على ماسنجر',files:[photoFile]};if(navigator.canShare&&navigator.canShare(data)){try{await navigator.share(data);return}catch(e){if(e.name==='AbortError')return}}sendToPage('صورة روشتة/يافطة لإضافة دكتور للدليل الطبي — هرفق الصورة هنا في المحادثة.')};
+function showPhotos(files){photoFiles=[...files];if(!photoFiles.length)return;const p=$('photoPrev');p.innerHTML='';photoFiles.forEach(f=>{const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='معاينة صورة';p.appendChild(im)});p.style.display='flex';$('sendPhotoBtn').style.display='block';const m=$('addMsg');m.className='ok';m.textContent=photoFiles.length===1?'الصورة جاهزة. دوس إرسال واختار ماسنجر وابعتها لصفحة الدليل — الصورة مش هتظهر للناس، إحنا بس اللي هنشوفها.':photoFiles.length+' صور جاهزة. دوس إرسال واختار ماسنجر وابعتها كلها مرة واحدة لصفحة الدليل — الصور مش هتظهر للناس، إحنا بس اللي هنشوفها.'}
+$('galleryInput').onchange=e=>showPhotos(e.target.files);
+$('photoInput').onchange=e=>showPhotos(e.target.files);
+$('sendPhotoBtn').onclick=async()=>{if(!photoFiles.length)return;const data={title:'صور روشتات/يافطات للدليل الطبي',text:'صور لإضافة دكاترة للدليل الطبي، ابعتها لصفحة الدليل على ماسنجر',files:photoFiles};if(navigator.canShare&&navigator.canShare(data)){try{await navigator.share(data);return}catch(e){if(e.name==='AbortError')return}}sendToPage('صور روشتات/يافطات لإضافة دكاترة للدليل الطبي — هرفق الصور هنا في المحادثة.')};if(navigator.canShare&&navigator.canShare(data)){try{await navigator.share(data);return}catch(e){if(e.name==='AbortError')return}}sendToPage('صورة روشتة/يافطة لإضافة دكتور للدليل الطبي — هرفق الصورة هنا في المحادثة.')};
 fillFilters();render();
 </script>
 </body>
